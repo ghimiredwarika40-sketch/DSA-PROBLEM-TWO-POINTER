@@ -1,0 +1,45 @@
+class Solution {
+public:
+    string minWindow(string s, string t) {
+    int length1 = s.length();
+    int length2 = t.length();
+    int minLength = INT_MAX;
+    int starting = -1;
+    unordered_map<char,int>mpp;
+    for(char ch : t)
+    {
+        mpp[ch]++;;
+    }
+    int left = 0;
+    int right = 0;
+    int count = 0;
+    while(right < length1)
+    {
+        if(mpp[s[right]] > 0)
+        {
+            count ++;
+        }
+        mpp[s[right]]--;
+        while(count == length2)
+        {
+            if((right - left + 1) < minLength)
+            {
+                minLength = right - left + 1;
+                starting = left;
+            }
+            mpp[s[left]]++;
+            if(mpp[s[left]] > 0)
+            {
+                count = count - 1;
+            }
+            left++;
+        }
+        right++;
+    }
+    if(starting == -1)
+    {
+        return "";
+    }
+    return s.substr(starting,minLength);
+    }
+};
